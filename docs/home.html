@@ -1,0 +1,102 @@
+---
+# The site's home page. Everything shown on it is in this front matter; the frame is _layouts/landing.html and the
+# styling assets/landing/landing.css. A line of text may use Markdown bold and `code`.
+# The manual's first page is index.md, at /manual/.
+#
+# `version` is shown twice and is part of the macOS download's address: the feed script sets it at each release.
+layout: landing
+title: minRender
+head_title: "minRender: a lightweight render farm coordinator for small VFX teams and freelancers"
+description: "minRender is a render farm coordinator for Windows and macOS. Install it on every node, point each at a shared folder, and submit from minRender or from Blender."
+permalink: /
+nav_exclude: true
+search_exclude: true
+
+version: "1.0.3"
+logo: /images/minrender-logo.png
+manual_url: /manual/
+
+hero:
+  title: "A lightweight render farm coordinator for small VFX teams and freelancers."
+  sub: "Install it on every node and point each one at a shared folder. Windows and macOS nodes work together in one farm."
+  fine: "Free and open source (GPL-3). macOS 13 or later · Windows 10 version 2004 or later · [Install notes](/install.html)"
+  image: /images/landing/mr1-window.jpg
+  width: 1800
+  height: 1125
+  alt: "The minRender window: the node, its peers, the job list and a job's detail"
+
+download:
+  mac: "https://github.com/cbkow/MinRender/releases/download/vVERSION/minRender-VERSION-macOS.dmg"
+  windows: "https://apps.microsoft.com/detail/9PN4VXDZ3THW"
+  text: "Free software under the GPL-3. Updates come through the app on macOS and through the Microsoft Store on Windows."
+  mac_requirements: "macOS 13 or later."
+  windows_requirements: "Windows 10 version 2004 or later, or Windows 11, x64. Blender on each node that should render, or the renderer your own templates launch."
+
+formats: ["BLENDER", "ANY COMMAND-LINE RENDERER", "SMB SHARES", "SYNC FOLDERS", "LAN", "VPN"]
+
+features:
+  - id: farm
+    label: "The farm"
+    nav: "Farm"
+    title: "A self-healing mesh"
+    text: "Every node can act as coordinator."
+    points:
+      - "**If the leader drops**, another node takes over automatically"
+      - "**Discovery** by UDP multicast on a LAN, with a file-system phonebook for VPNs and complex networks"
+      - "**The queue's snapshot** is kept in the shared folder, so a new leader picks up where the last one left off"
+    link: /monitor.html
+    link_text: "Monitoring a job in the manual"
+    image: /images/landing/mr1-logs.jpg
+    width: 1800
+    height: 1125
+    alt: "A job's Logs tab, with the chunks and the nodes that rendered them"
+
+  - id: submit
+    label: "Submit"
+    title: "Blender, out of the box"
+    text: "A submission add-on for Blender and the templates it uses ship with the application."
+    points:
+      - "**Submit** from minRender or from Blender"
+      - "**JSON templates** define how to launch any command-line renderer"
+    link: /submit.html
+    link_text: "Submitting a job in the manual"
+    image: /images/landing/mr1-newjob.jpg
+    width: 1800
+    height: 1125
+    alt: "The New Job window"
+
+  - id: storage
+    label: "Storage"
+    title: "Made for sync folders too"
+    text: "The shared folder can be an SMB share or a synced folder."
+    points:
+      - "**Dropbox, Synology Drive, LucidLink, Syncthing** and the like"
+      - "**Local staging**: render to the local disk, then copy, so many machines never write half-finished frames into one synced folder"
+      - "**A node whose shared folder is not there yet** waits for it and joins by itself"
+    link: /configure.html
+    link_text: "Configuring in the manual"
+    image: /images/landing/mr1-settings.jpg
+    width: 1800
+    height: 1125
+    alt: "minRender's Settings"
+
+more:
+  label: "More"
+  title: "Other features"
+  cards:
+    - title: "Live queue control"
+      text: "Drag jobs to reorder the queue, change priority mid-flight, and edit a running job."
+    - title: "Cancel means stop"
+      text: "Cancel kills the renderer's whole process tree on every node, instantly."
+    - title: "Resilient"
+      text: "If the leader drops, the worst case is that frames rendered in the last 30 seconds are rendered again."
+    - title: "HTTP coordination"
+      text: "Job dispatch, progress tracking and completion reporting over an HTTP mesh."
+
+footer:
+  - { text: "Manual", url: /manual/ }
+  - { text: "Install", url: /install.html }
+  - { text: "Privacy", url: /privacy/ }
+  - { text: "LLM transparency", url: /llm.html }
+  - { text: "GitHub", url: "https://github.com/cbkow/MinRender" }
+---

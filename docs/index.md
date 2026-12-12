@@ -1,6 +1,6 @@
 ---
-title: Home
-permalink: /
+title: Overview
+permalink: /manual/
 nav_order: 1
 ---
 
