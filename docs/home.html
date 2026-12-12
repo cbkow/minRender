@@ -38,7 +38,7 @@ features:
   - id: farm
     label: "The farm"
     nav: "Farm"
-    title: "A self-healing mesh"
+    title: "Mesh coordination"
     text: "Every node can act as coordinator."
     points:
       - "**If the leader drops**, another node takes over automatically"
@@ -53,7 +53,7 @@ features:
 
   - id: submit
     label: "Submit"
-    title: "Blender, out of the box"
+    title: "Blender submission"
     text: "A submission add-on for Blender and the templates it uses ship with the application."
     points:
       - "**Submit** from minRender or from Blender"
@@ -67,12 +67,12 @@ features:
 
   - id: storage
     label: "Storage"
-    title: "Made for sync folders too"
+    title: "Shared and synced folders"
     text: "The shared folder can be an SMB share or a synced folder."
     points:
       - "**Dropbox, Synology Drive, LucidLink, Syncthing** and the like"
       - "**Local staging**: render to the local disk, then copy, so many machines never write half-finished frames into one synced folder"
-      - "**A node whose shared folder is not there yet** waits for it and joins by itself"
+      - "**Missing shared folder**: the node waits for it and joins by itself"
     link: /configure.html
     link_text: "Configuring in the manual"
     image: /images/landing/mr1-settings.jpg
@@ -86,7 +86,7 @@ more:
   cards:
     - title: "Live queue control"
       text: "Drag jobs to reorder the queue, change priority mid-flight, and edit a running job."
-    - title: "Cancel means stop"
+    - title: "Cancel"
       text: "Cancel kills the renderer's whole process tree on every node, instantly."
     - title: "Resilient"
       text: "If the leader drops, the worst case is that frames rendered in the last 30 seconds are rendered again."
